@@ -20,7 +20,7 @@ static void apply_pickle(pybind11::module& parent, std::string const& name)
 {
 	auto cls = parent.attr(name.c_str());
 	auto ism = pybind11::is_method(cls);
-	auto custom_getstate = [](pybind11::object const& self) {
+	auto custom_getstate = [](pybind11::object const& self) -> pybind11::tuple {
 		auto thing = self.cast<T>();
 		std::stringstream ss;
 		{
