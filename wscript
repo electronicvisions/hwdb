@@ -29,7 +29,7 @@ def configure(cfg):
         cfg.load('python')
         cfg.check_python_version()
         cfg.check_python_headers()
-        if (os.environ.get("SINGULARITY_APPNAME") is None) or ("wafer" not in os.environ.get("SINGULARITY_APPNAME")):
+        if (os.environ.get("APPTAINER_APPNAME") is None) or ("wafer" not in os.environ.get("APPTAINER_APPNAME")):
             cfg.load('genpybind')
             cfg.check_cxx(mandatory=True, header_name='cereal/cereal.hpp')
     cfg.env.with_hwdb_python_bindings = cfg.options.with_hwdb_python_bindings
