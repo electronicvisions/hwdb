@@ -158,7 +158,7 @@ struct convert<IPv4>
 	static bool decode(const Node& node, IPv4& data)
 	{
 		std::string value = node.as<std::string>();
-		data = IPv4::from_string(value);
+		data = ::boost::asio::ip::make_address_v4(value);
 		return true;
 	}
 };
@@ -221,7 +221,7 @@ struct convert<FPGAYAML>
 			return false;
 		}
 		data.coordinate = get_entry<size_t>(node, "fpga");
-		data.ip = IPv4::from_string(get_entry<std::string>(node, "ip"));
+		data.ip = ::boost::asio::ip::make_address_v4(get_entry<std::string>(node, "ip"));
 		data.highspeed = get_entry<bool>(node, "highspeed", true);
 		return true;
 	}
@@ -269,7 +269,7 @@ struct convert<HXFPGAYAML>
 			return false;
 		}
 		data.coordinate = get_entry<size_t>(node, "fpga");
-		data.ip = IPv4::from_string(get_entry<std::string>(node, "ip"));
+		data.ip = ::boost::asio::ip::make_address_v4(get_entry<std::string>(node, "ip"));
 		auto fuse_dna = node["fuse_dna"];
 		if (fuse_dna.IsDefined()) {
 			data.fuse_dna = fuse_dna.as<uint64_t>();
@@ -344,7 +344,7 @@ struct convert<JboaAggregatorYAML>
 			return false;
 		}
 		data.coordinate = get_entry<size_t>(node, "aggregator");
-		data.ip = IPv4::from_string(get_entry<std::string>(node, "ip"));
+		data.ip = ::boost::asio::ip::make_address_v4(get_entry<std::string>(node, "ip"));
 		data.ci_test_node = get_entry<bool>(node, "ci_test_node", false);
 		return true;
 	}
@@ -397,7 +397,7 @@ struct convert<AnanasYAML>
 			return false;
 		}
 		data.coordinate = get_entry<size_t>(node, "ananas");
-		data.ip = IPv4::from_string(get_entry<std::string>(node, "ip"));
+		data.ip = ::boost::asio::ip::make_address_v4(get_entry<std::string>(node, "ip"));
 		data.baseport_data = halco::hicann::v2::UDPPort(get_entry<size_t>(node, "baseport_data"));
 		data.baseport_reset = halco::hicann::v2::UDPPort(get_entry<size_t>(node, "baseport_reset"));
 		return true;
